@@ -23,6 +23,11 @@ Code implementation for the paper:
 }
 ```
 
+> [!NOTE]
+>
+> An incorrect figure was inadvertently uploaded in the previous arXiv version. We apologize for any confusion or inconvenience caused.
+
+
 ---
 
 ## 🏃 Introduction
