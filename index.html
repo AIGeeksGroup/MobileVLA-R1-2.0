@@ -405,6 +405,20 @@
       object-fit: cover;
     }
 
+    .video-placeholder {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      color: rgba(255, 255, 255, 0.62);
+      background: repeating-linear-gradient(135deg, #161616 0 14px, #1f1f1f 14px 28px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
     .view-label {
       position: absolute;
       top: 8px;
@@ -591,15 +605,23 @@
       "Starting from your initial position, walk to the right and find a black bicycle. Once you find it, sit down next to it.",
       "Turn left and slowly go up the stairs, then walk straight ahead for five seconds and stop. Turn right and descend the stairs smoothly.",
       "Starting from your starting position, walk straight ahead until you see a forest, then turn right and stop and stand upside down for three seconds.",
-      "Starting from the initial position, navigate to the target area, locate the trash, pick it up, and place it in the designated trash bin.",
-      "Starting from the initial position, navigate to the closet, locate the target fruit, grasp it, and place it inside the closet.",
-      "Starting from the initial position, walk toward the fruit bucket, stop in front of it, grasp the bucket, and lift it up."
+      // G1 episodes 07-09: the videos were removed. Uncomment these entries to show the cards with placeholders.
+      // { prompt: "Starting from the initial position, navigate to the target area, locate the trash, pick it up, and place it in the designated trash bin.", placeholder: true },
+      // { prompt: "Starting from the initial position, navigate to the closet, locate the target fruit, grasp it, and place it inside the closet.", placeholder: true },
+      // { prompt: "Starting from the initial position, walk toward the fruit bucket, stop in front of it, grasp the bucket, and lift it up.", placeholder: true }
     ];
 
     const grid = document.querySelector("#eval-grid");
 
-    episodes.forEach((prompt, index) => {
+    episodes.forEach((episode, index) => {
       const id = String(index + 1).padStart(2, "0");
+      const prompt = typeof episode === "string" ? episode : episode.prompt;
+      const placeholder = typeof episode === "object" && episode.placeholder;
+      const view = (name, label) => placeholder
+        ? `<div class="video-placeholder" role="img" aria-label="Episode ${id} ${label} view, video coming soon">Video coming soon</div>`
+        : `<video controls autoplay muted loop playsinline preload="metadata" aria-label="Episode ${id} ${label} view">
+              <source src="video/real_world/${id}_${name}.mp4" type="video/mp4">
+            </video>`;
       const article = document.createElement("article");
       article.className = "eval-card";
       article.innerHTML = `
@@ -610,15 +632,11 @@
         <div class="video-pair">
           <div class="video-frame">
             <span class="view-label">Ego</span>
-            <video controls autoplay muted loop playsinline preload="metadata" aria-label="Episode ${id} egocentric view">
-              <source src="video/real_world/${id}_ego.mp4" type="video/mp4">
-            </video>
+            ${view("ego", "egocentric")}
           </div>
           <div class="video-frame">
             <span class="view-label">Exo</span>
-            <video controls autoplay muted loop playsinline preload="metadata" aria-label="Episode ${id} exocentric view">
-              <source src="video/real_world/${id}_exo.mp4" type="video/mp4">
-            </video>
+            ${view("exo", "exocentric")}
           </div>
         </div>
         <div class="prompt">
